@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <!-- Especifica a codificação de caracteres para o documento HTML -->
+        <link rel="stylesheet" href="style.css" />
+        <!-- Link para o arquivo CSS externo para estilização -->
+        <link rel="preconnect" href="<https://fonts.gstatic.com>" />
+        <!-- Preconexão para carregar fontes mais rapidamente -->
+        <link href="<https://fonts.googleapis.com/css2?family=Poppins&display=swap>" rel="stylesheet" />
+        <!-- Link para fontes Google para a fonte 'Poppins' -->
+        <meta name="viewport" content="width=device-width, initial-scale=   1.0" />
+        <!-- Meta tag de design responsivo -->
+        <title>Formulário de Contato</title>
+        <!-- Título do documento mostrado na aba do navegador -->
+    </head>
+    <body>
+        <script src="<https://www.google.com/recaptcha/api.js>" async defer></script>
+        <!-- Container para o formulário para estilização específica -->
+        <div class="form-container">
+            <!-- Elemento de formulário onde as entradas do usuário serão enviadas -->
+            <form class="contact-form">
+                <!-- Cabeçalho do formulário -->
+                <h2>CONTATO</h2>
+                <!-- Campo parao nome -->
+                <input type="text" id="name" placeholder="Full name" /><br />
+                <!-- Campo para oemail, valida formato de email -->
+                <input type="email" id="email" placeholder="Email" /><br />
+                <!-- Campo parao assunto -->
+                <input type="text" id="subject" placeholder="Subject"><br> 
+                <!-- Textarea para o input de mensagem mais longa -->
+                <textarea id="message" placeholder="Message" cols="30" rows="10"></textarea>
+                <br>
+                    <!-- Recaptcha -->
+                    <div class="g-recaptcha" data-sitekey="6LddUTcuAAAAACLGX27CjhDfOWwy4lNKkM6HCwgW"></div>
+                </br> 
+                <!-- Botão de envio para enviar os dados do formulário -->
+                <input type="submit" class="submit" value="Send Message"> 
+            </form>
+        </div>
+        <!-- Link para o arquivo JavaScript externo para scripts -->
+        <script src="/app.js"></script> 
+    </body>
+</html>
