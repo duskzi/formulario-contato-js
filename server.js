@@ -1,64 +1,25 @@
-const express = require('express');
-const path = require('path');
-const { validate } = require('deep-email-validator');
+import 'dotenv/config';
+import express from 'express';
+import path from 'node:path';
+import validate from 'deep-email-validator';
+import { isEmailValid, verifyRecaptcha } from './util.js';
+import { MailtrapClient } from 'mailtrap';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;  // Port declared at .env OR :3000
 
 // Open public/ to public access
 // so <domain>/<file> is valid
 // if <file> exists in public/
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(import.meta.dirname, 'public')));
 
 // JSON to JS object
 app.use(express.json());
 
-// Huge validation regex
-const emailRegex = 
-/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
-
-// reCAPTCHA
-async function verifyRecaptcha(token) {
-
-    const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
-    const recaptchaUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${recaptchaSecret}&response=${token}`;
-    const response = await fetch(recaptchaUrl, { method: 'POST' });
-    const result = await response.json();
-    
-    return result.success;
-}
-
-
-
-function isEmailValid(email) {
-    if (!email || email.length > 254) {
-        return false;
-    }
-
-    if (!emailRegex.test(email)) {
-        return false;
-    }
-
-    const parts = email.split('@');
-
-    if (parts[0].length > 64) {
-        return false;
-    }
-
-    const domainParts = parts[1].split('.');
-
-    if (domainParts.some(part => part.length > 63)) {
-        return false;
-    }
-
-    return true;
-}
-
-
 // Página inicial
 app.get('/', (req, res) => {
     res.sendFile(
-        path.join(__dirname, 'public', 'contactform.html')
+        path.join(import.meta.dirname, 'public', 'contactform.html')
     );
 });
 
@@ -99,10 +60,32 @@ app.post('/send-email', async (req, res) => {
         });
     }
 
-    res.status(200).json({
-        status: 'success',
-        message: 'Email enviado com sucesso'
-    });
+    console.log(process.env.MAILTRAP_TOKEN);
+    const client = new MailtrapClient({ token: process.env.MAILTRAP_TOKEN });
+    const sender = { name: "NodeJS App", email: process.env.EMAIL_FROM };
+
+    try {
+        const response = await client.send({
+            from: sender,
+            to: [{ email: process.env.EMAIL_TO }],
+            subject: subject,
+            text: `From: ${name}\nEmail: ${email}\n\n${message}`,
+        });
+
+        console.log('Email enviado: ', response.message_ids);
+    
+        res.status(200).json({
+            status: 'success',
+            message: 'Email enviado com sucesso'
+        });
+    }
+    catch (error) {
+        console.log('Erro:', error);
+        res.status(500).json({
+            status: 'error',
+            message: 'Falha ao enviar email devido a erro no servidor.' 
+        });
+    }
 });
 
 app.listen(PORT, () => {
