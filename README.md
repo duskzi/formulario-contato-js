@@ -4,11 +4,14 @@ Formulário desenvolvido em Node JS utilizando técnologias como REcaptcha e Mai
 
 ### Como rodar?
 
-Após clonar o repositório, crie um arquivo ```.env``` e preencha com os exemplos em ````.env.example```. Para rodar o projeto você precisará:
+Após clonar o repositório, crie um arquivo ```.env``` e preencha com os exemplos em ```.env.example```. Para rodar o projeto você precisará:
 
 - Node JS ^ v26
 
-Todas as dependências estão presentes em ````package.json``` e podem ser instaladas por ```npm install```.
+Todas as dependências estão presentes em ```package.json``` e podem ser instaladas por:
+```console
+npm install
+```
 
 Após os requisitos acima, execute:
 ```console
